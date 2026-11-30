@@ -85,5 +85,65 @@ export default {
   'routes.lb.systemone.criteria.valueRequired':
     'Her model kriteri için açıklamayı doldurun',
   'routes.lb.systemone.criteria.duplicate':
-    'Kriterlerdeki model adları benzersiz olmalıdır'
+    'Kriterlerdeki model adları benzersiz olmalıdır',
+  'routes.lb.groups.title': 'Hedef Grupları',
+  'routes.lb.groups.tips':
+    'İlke eklentileri uygulanmadan önce her istek için aday hedefleri daraltır. Tüm koşulları sağlayan ilk grup kazanır ve yalnızca adını listeleyen hedefler kalır. Etkinleştirildiğinde bir `default` grubu oluşturulur; en sonda tutulur ve başka hiçbir grupla eşleşmeyen istekleri yakalar.',
+  'routes.lb.groups.add': 'Grup ekle',
+  'routes.lb.groups.edit': 'Yeniden adlandır',
+  'routes.lb.groups.remove': 'Grubu kaldır',
+  'routes.lb.groups.unnamed': '(adsız)',
+  'routes.lb.groups.default.tips':
+    'default grubunun koşulu yoktur: başka hiçbir grupla eşleşmeyen tüm istekleri alır. Düzenlenemez, yalnızca kaldırılabilir; hangi hedeflerin ait olduğunu her hedefin "Hedef Grupları" alanında seçin.',
+  'routes.lb.groups.byModel': 'Model adına göre grupla',
+  'routes.lb.groups.context': 'Bağlam Uzunluğu',
+  'routes.lb.groups.context.tips':
+    'İsteğin boyutu bu sınırlar içinde olmalıdır; ölçü, istek gövdesinin bayt cinsinden uzunluğu veya tahmini prompt token sayısı olabilir (bayttan oranla değil, ağ geçidinin belirteç sayacıyla ölçtüğü değer). Ağ geçidinin ölçmediği istekler hiçbir zaman eşleşmez. Boş bırakılan sınır denetlenmez.',
+  'routes.lb.groups.context.add': 'Bağlam koşulu ekle',
+  'routes.lb.groups.context.remove': 'Bağlam koşulunu kaldır',
+  'routes.lb.groups.context.required':
+    'Bağlam koşulu için Min veya Maks değerlerinden en az birini girin ya da koşulu kaldırın',
+  'routes.lb.groups.context.type.bytes': 'Bayt',
+  'routes.lb.groups.context.type.tokens': 'Token (tahmini)',
+  'routes.lb.groups.model.tips':
+    'Model adı {model} olan istekleri alır. Bu modeli sunan hedeflerden “Model adına göre” ile oluşturuldu ve o hedefler eklendi; düzenlenemez, yalnızca kaldırılabilir.',
+  'routes.lb.groups.nameRequired': 'Lütfen her grup için bir ad girin',
+  'routes.lb.groups.nameInvalid':
+    'Grup adları bir harfle başlamalı ve yalnızca küçük harf, rakam ve tire içermelidir (en fazla 63 karakter)',
+  'routes.lb.groups.duplicate': 'Grup adları benzersiz olmalıdır',
+  'routes.lb.groups.header': 'Başlık Koşulları',
+  'routes.lb.groups.header.tips':
+    'İstek başlığı koşulları; tümünün sağlanması gerekir. Koşulu olmayan bir grup her istekle eşleşir.',
+  'routes.lb.groups.header.add': 'Başlık koşulu ekle',
+  'routes.lb.groups.header.remove': 'Başlık koşulunu kaldır',
+  'routes.lb.groups.header.namePlaceholder': 'Başlık adı, örn. x-tenant',
+  'routes.lb.groups.header.valuePlaceholder': 'Değer',
+  'routes.lb.groups.header.nameRequired':
+    'Lütfen her koşul için başlık adını girin',
+  'routes.lb.groups.header.valueRequired':
+    'Lütfen her başlık koşulu için değeri girin',
+  'routes.lb.groups.match.exact': 'Tam',
+  'routes.lb.groups.match.prefix': 'Önek',
+  'routes.lb.groups.contextMin': 'Min',
+  'routes.lb.groups.contextMax': 'Maks',
+  'routes.lb.groups.context.range':
+    'Minimum bağlam uzunluğu maksimumdan büyük olamaz',
+  'routes.lb.groups.tokens.range':
+    'Minimum token sayısı maksimumdan büyük olamaz',
+  'routes.lb.groups.image': 'Görüntü İçeriği',
+  'routes.lb.groups.image.tips':
+    'İstek görüntü parçaları içeriyor mu. “Görüntü yok” da bir koşuldur (yalnızca metin havuzu); kontrol etmemek için koşulu kaldırın.',
+  'routes.lb.groups.image.add': 'Görüntü koşulu ekle',
+  'routes.lb.groups.image.remove': 'Görüntü koşulunu kaldır',
+  'routes.lb.groups.image.yes': 'Görüntü içerir',
+  'routes.lb.groups.image.no': 'Görüntü yok',
+  'routes.lb.failoverRetries': 'Hedef Hatasında Yeniden Deneme Limiti',
+  'routes.lb.failoverRetries.tips':
+    'Bir hedefte başarısız olan isteğin rotadaki başka bir hedefe kaç kez taşınabileceği. 0 (varsayılan) ilk denemeden sonra yanıtlar ve yedek hedefe geçer. Aynı hedef iki kez denenmez; sınır hedef sayısıyla da sınırlıdır.',
+  'routes.lb.fallbackFailoverRetries': 'Yedek Hedef İçin Yeniden Deneme Limiti',
+  'routes.lb.fallbackFailoverRetries.tips':
+    'Yedek hedef için aynı sınır; istek yedek hedefe ulaştıktan sonra bağımsız sayılır. 0 (varsayılan) yedek hedefi yalnızca bir kez dener.',
+  'routes.form.target.inGroups': 'Grup',
+  'routes.form.target.inGroups.tips':
+    'Bu hedefin ait olduğu grupları seçmek için tıklayın'
 };

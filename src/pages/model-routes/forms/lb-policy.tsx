@@ -6,6 +6,9 @@ import DecisionServiceFields from '../components/lb-policy/decision-service-fiel
 import PolicyPluginSection from '../components/lb-policy/policy-plugin-section';
 import PolicyWeightField from '../components/lb-policy/policy-weight-field';
 import SessionAffinityFields from '../components/lb-policy/session-affinity-fields';
+import TargetGroupsSection, {
+  type TargetsByModelEntry
+} from '../components/lb-policy/target-groups-section';
 import { LB_FORM_MODE } from '../config';
 import type { FormData } from '../config/types';
 
@@ -29,10 +32,14 @@ const useStyles = createStyles(({ css }, isPolicy: boolean) => ({
 
 const LbPolicySection = ({
   onModeChange,
-  getTargetModelNames
+  getTargetModelNames,
+  getTargetsByModel
 }: {
   onModeChange: (mode: string) => void;
   getTargetModelNames: () => string[];
+  // Targets grouped by resolved model name, for the groups "By model name"
+  // action.
+  getTargetsByModel: () => TargetsByModelEntry[];
 }) => {
   const intl = useIntl();
   const form = Form.useFormInstance<FormData>();
@@ -108,6 +115,7 @@ const LbPolicySection = ({
               <PolicyWeightField plugin="least-load" />
             </PolicyPluginSection>
             <DecisionServiceFields getTargetModelNames={getTargetModelNames} />
+            <TargetGroupsSection getTargetsByModel={getTargetsByModel} />
           </div>
         )}
       </CardWrapper>

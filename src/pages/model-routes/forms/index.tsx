@@ -54,7 +54,8 @@ const normalizeTarget = (
     provider_id: target?.provider_id,
     overridden_model_name: target?.overridden_model_name,
     fallback_status_codes: target?.fallback_status_codes,
-    max_running_requests: target?.max_running_requests ?? null
+    max_running_requests: target?.max_running_requests ?? null,
+    groups: target?.groups
   };
 
   return _.omitBy(normalizedTarget, _.isUndefined) as RouteTargetFormItem;
@@ -182,7 +183,16 @@ const AccessForm: React.FC<ProviderFormProps> = forwardRef((props, ref) => {
     // Smart mode hands every target to scoring/round-robin: all weights 0.
     if (isSmartMode) {
       targets = targets.map((target) => ({ ...target, weight: 0 }));
+    } else {
+      // Groups are configured in policy mode only, so a weighted route saves
+      // without them. An explicit empty list clears stored memberships (an
+      // omitted `groups` would leave them untouched); targets without any
+      // are left alone so their rows register no phantom change.
+      targets = targets.map((target) =>
+        target.groups?.length ? { ...target, groups: [] } : target
+      );
     }
+    const storedPlugins = form.getFieldValue('plugins');
     const plugins = buildPluginsPayload(
       // Read the store, not `values.plugins`: getFieldsValue() only clones
       // currently-registered field paths (rc-field-form's
@@ -191,8 +201,9 @@ const AccessForm: React.FC<ProviderFormProps> = forwardRef((props, ref) => {
       // all), would silently drop out of `values` — PUT replaces the plugin
       // section wholesale, losing the stored keys. The store has them.
       // In weighted mode this is undefined on purpose: no plugin config is
-      // expected, and buildPluginsPayload then nulls the stored one.
-      isSmartMode ? (form.getFieldValue('plugins') as any) : undefined,
+      // expected, buildPluginsPayload nulls the stored policy plugins and
+      // strips the stored group definitions (see clearLbGroups).
+      isSmartMode ? storedPlugins : undefined,
       originalPluginsRef.current
     );
     // `meta` never enters the payload: this drawer mounts no meta Form.Item,
@@ -372,6 +383,9 @@ const AccessForm: React.FC<ProviderFormProps> = forwardRef((props, ref) => {
             }
             getTargetModelNames={() =>
               targetsRef.current?.getTargetModelNames?.() || []
+            }
+            getTargetsByModel={() =>
+              targetsRef.current?.getTargetsByModel?.() || []
             }
           />
           {/* Targets carries its own section heading; it is the last section

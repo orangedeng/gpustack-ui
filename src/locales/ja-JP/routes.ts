@@ -85,5 +85,67 @@ export default {
     'すべての評価基準にモデル名を入力してください',
   'routes.lb.systemone.criteria.valueRequired':
     'すべての評価基準に説明を入力してください',
-  'routes.lb.systemone.criteria.duplicate': '評価基準のモデル名は重複できません'
+  'routes.lb.systemone.criteria.duplicate':
+    '評価基準のモデル名は重複できません',
+  'routes.lb.groups.title': 'ターゲットグループ',
+  'routes.lb.groups.tips':
+    'ポリシープラグインが適用される前に、リクエストごとに候補ターゲットを絞り込みます。条件をすべて満たす最初のグループが採用され、その名前を挙げたターゲットだけが残ります。有効にすると `default` グループが作成され、どのグループにも一致しなかったリクエストを受ける最後のグループとして固定されます。',
+  'routes.lb.groups.add': 'グループを追加',
+  'routes.lb.groups.edit': '名前を変更',
+  'routes.lb.groups.remove': 'グループを削除',
+  'routes.lb.groups.unnamed': '（無名）',
+  'routes.lb.groups.default.tips':
+    'default グループには条件がありません。他のどのグループにも一致しなかったリクエストを受け持ちます。編集はできず、削除のみ可能です。所属させるターゲットは、各ターゲットの「ターゲットグループ」で選択してください。',
+  'routes.lb.groups.byModel': 'モデル名でグループ化',
+  'routes.lb.groups.context': 'コンテキスト長',
+  'routes.lb.groups.context.tips':
+    'リクエストのサイズがこの範囲内であることが条件です。リクエスト本文のバイト数、または推定プロンプトトークン数（バイト数からの換算ではなく、ゲートウェイがトークナイザーで計測した値）で測れます。ゲートウェイが計測しなかったリクエストは一致しません。空の側は判定されません。',
+  'routes.lb.groups.context.add': 'コンテキスト条件を追加',
+  'routes.lb.groups.context.remove': 'コンテキスト条件を削除',
+  'routes.lb.groups.context.required':
+    'コンテキスト条件の最小値または最大値の少なくとも一方を入力するか、条件を削除してください',
+  'routes.lb.groups.context.type.bytes': 'バイト',
+  'routes.lb.groups.context.type.tokens': 'トークン（推定）',
+  'routes.lb.groups.model.tips':
+    'モデル名が {model} のリクエストを受け持ちます。「モデル名で」によって、このモデルを提供するターゲットから自動作成され、それらのターゲットが追加されています。編集はできず、削除のみ可能です。',
+  'routes.lb.groups.nameRequired': '各グループの名前を入力してください',
+  'routes.lb.groups.nameInvalid':
+    'グループ名は英字で始まり、小文字・数字・ハイフンのみ使用できます（最大 63 文字）',
+  'routes.lb.groups.duplicate': 'グループ名は重複できません',
+  'routes.lb.groups.header': 'ヘッダー条件',
+  'routes.lb.groups.header.tips':
+    'リクエストヘッダーの条件です。すべて満たす必要があります。条件のないグループはすべてのリクエストに一致します。',
+  'routes.lb.groups.header.add': 'ヘッダー条件を追加',
+  'routes.lb.groups.header.remove': 'ヘッダー条件を削除',
+  'routes.lb.groups.header.namePlaceholder': 'ヘッダー名、例: x-tenant',
+  'routes.lb.groups.header.valuePlaceholder': '値',
+  'routes.lb.groups.header.nameRequired':
+    '各条件のヘッダー名を入力してください',
+  'routes.lb.groups.header.valueRequired':
+    '各ヘッダー条件の値を入力してください',
+  'routes.lb.groups.match.exact': '完全一致',
+  'routes.lb.groups.match.prefix': '前方一致',
+  'routes.lb.groups.contextMin': '最小',
+  'routes.lb.groups.contextMax': '最大',
+  'routes.lb.groups.context.range':
+    '最小コンテキスト長は最大コンテキスト長以下にしてください',
+  'routes.lb.groups.tokens.range':
+    '最小トークン数は最大トークン数以下にしてください',
+  'routes.lb.groups.image': '画像コンテンツ',
+  'routes.lb.groups.image.tips':
+    'リクエストが画像部分を含むかどうか。「画像なし」も条件になります（テキスト専用プール）。チェックしない場合は条件を削除します。',
+  'routes.lb.groups.image.add': '画像条件を追加',
+  'routes.lb.groups.image.remove': '画像条件を削除',
+  'routes.lb.groups.image.yes': '画像を含む',
+  'routes.lb.groups.image.no': '画像なし',
+  'routes.lb.failoverRetries': 'ターゲットフェイルオーバーの再試行回数',
+  'routes.lb.failoverRetries.tips':
+    'あるターゲットで失敗したリクエストが、ルート内の別のターゲットへ移される回数です。0（既定）は最初の試行で終了し、フォールバック先へ進みます。同じターゲットが再試行されることはないため、実際の回数はターゲット数にも制限されます。',
+  'routes.lb.fallbackFailoverRetries':
+    'フォールバック先のフェイルオーバー再試行回数',
+  'routes.lb.fallbackFailoverRetries.tips':
+    'フォールバック先に対する同じ回数で、フォールバック先に到達してから独立に数えます。0（既定）はフォールバック先を 1 回だけ試します。',
+  'routes.form.target.inGroups': '所属',
+  'routes.form.target.inGroups.tips':
+    'クリックしてこのターゲットが属するグループを選択'
 };

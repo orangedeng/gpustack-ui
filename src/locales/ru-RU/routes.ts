@@ -86,5 +86,64 @@ export default {
   'routes.lb.systemone.criteria.valueRequired':
     'Заполните описание для каждого критерия модели',
   'routes.lb.systemone.criteria.duplicate':
-    'Имена моделей в критериях не должны повторяться'
+    'Имена моделей в критериях не должны повторяться',
+  'routes.lb.groups.title': 'Целевые группы',
+  'routes.lb.groups.tips':
+    'Сужают список целей-кандидатов для каждого запроса до применения плагинов политик. Побеждает первая группа, все условия которой выполнены, и остаются только цели, перечисляющие её имя. При включении создаётся группа `default` — она держится последней и принимает запросы, не совпавшие ни с одной группой.',
+  'routes.lb.groups.add': 'Добавить группу',
+  'routes.lb.groups.edit': 'Переименовать',
+  'routes.lb.groups.remove': 'Удалить группу',
+  'routes.lb.groups.unnamed': '(без имени)',
+  'routes.lb.groups.default.tips':
+    'Группа default не имеет условий: она принимает все запросы, не совпавшие ни с одной другой группой. Её нельзя изменить, только удалить; цели, входящие в неё, выбираются в поле «Целевые группы» каждой цели.',
+  'routes.lb.groups.byModel': 'Сгруппировать по имени модели',
+  'routes.lb.groups.context': 'Длина контекста',
+  'routes.lb.groups.context.tips':
+    'Размер запроса должен попадать в эти границы — по длине тела в байтах или по оценённому числу prompt-токенов (это не пересчёт из байтов, а подсчёт токенизатором, который выполняет шлюз). Запросы, которые шлюз не измерял, не совпадают. Пустая граница не проверяется.',
+  'routes.lb.groups.model.tips':
+    'Принимает запросы с именем модели {model}. Группа создана действием «По имени модели» по целям, обслуживающим эту модель, и они в неё добавлены; изменить её нельзя, только удалить.',
+  'routes.lb.groups.nameRequired': 'Введите имя для каждой группы',
+  'routes.lb.groups.nameInvalid':
+    'Имя группы должно начинаться с буквы и содержать только строчные буквы, цифры и дефисы (не более 63 символов)',
+  'routes.lb.groups.duplicate': 'Имена групп не должны повторяться',
+  'routes.lb.groups.header': 'Условия по заголовкам',
+  'routes.lb.groups.header.tips':
+    'Условия по заголовкам запроса; должны выполняться все. Группа без условий совпадает с любым запросом.',
+  'routes.lb.groups.header.add': 'Добавить условие по заголовку',
+  'routes.lb.groups.header.remove': 'Удалить условие заголовка',
+  'routes.lb.groups.header.namePlaceholder': 'Имя заголовка, напр. x-tenant',
+  'routes.lb.groups.header.valuePlaceholder': 'Значение',
+  'routes.lb.groups.header.nameRequired':
+    'Введите имя заголовка для каждого условия',
+  'routes.lb.groups.header.valueRequired':
+    'Введите значение для каждого условия по заголовку',
+  'routes.lb.groups.match.exact': 'Точно',
+  'routes.lb.groups.match.prefix': 'Префикс',
+  'routes.lb.groups.context.add': 'Добавить условие контекста',
+  'routes.lb.groups.context.remove': 'Удалить условие контекста',
+  'routes.lb.groups.context.required':
+    'Укажите хотя бы одну границу (мин или макс) для условия контекста или удалите условие',
+  'routes.lb.groups.context.type.bytes': 'Байты',
+  'routes.lb.groups.context.type.tokens': 'Токены (оценка)',
+  'routes.lb.groups.contextMin': 'Мин',
+  'routes.lb.groups.contextMax': 'Макс',
+  'routes.lb.groups.context.range':
+    'Минимальная длина контекста не должна превышать максимальную',
+  'routes.lb.groups.tokens.range':
+    'Минимальное число токенов не должно превышать максимальное',
+  'routes.lb.groups.image': 'Содержимое с изображениями',
+  'routes.lb.groups.image.tips':
+    'Содержит ли запрос части с изображениями. «Без изображений» — тоже условие (пул только для текста); удалите условие, чтобы не проверять.',
+  'routes.lb.groups.image.add': 'Добавить условие по изображениям',
+  'routes.lb.groups.image.remove': 'Удалить условие по изображениям',
+  'routes.lb.groups.image.yes': 'Содержит изображения',
+  'routes.lb.groups.image.no': 'Без изображений',
+  'routes.lb.failoverRetries': 'Failover-повторы при сбое цели',
+  'routes.lb.failoverRetries.tips':
+    'Сколько раз запрос, завершившийся ошибкой на одной цели, может быть перенаправлен на другую цель маршрута. 0 (по умолчанию) — после первой попытки запрос сразу уходит на резервную цель. Одна и та же цель не повторяется, поэтому предел ограничен и числом целей.',
+  'routes.lb.fallbackFailoverRetries': 'Failover-повторы для резервной цели',
+  'routes.lb.fallbackFailoverRetries.tips':
+    'Тот же предел для резервной цели, считается отдельно после того, как запрос на неё попал. 0 (по умолчанию) — резервная цель пробуется один раз.',
+  'routes.form.target.inGroups': 'В группах',
+  'routes.form.target.inGroups.tips': 'Нажмите, чтобы выбрать группы этой цели'
 };

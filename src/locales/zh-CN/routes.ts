@@ -80,5 +80,60 @@ export default {
     '启用智能路由时至少配置一条模型评判标准',
   'routes.lb.systemone.criteria.nameRequired': '请填写每条评判标准的模型名',
   'routes.lb.systemone.criteria.valueRequired': '请填写每条评判标准的能力描述',
-  'routes.lb.systemone.criteria.duplicate': '评判标准的模型名不能重复'
+  'routes.lb.systemone.criteria.duplicate': '评判标准的模型名不能重复',
+  'routes.lb.groups.title': '目标分组',
+  'routes.lb.groups.tips':
+    '在策略插件生效之前，按请求收窄候选目标。第一个所有条件都满足的分组胜出，只保留列出了该分组名的目标。启用时会先创建一个 `default` 分组，固定排在最后，兜底接收没有命中任何分组的请求。',
+  'routes.lb.groups.add': '添加分组',
+  'routes.lb.groups.edit': '重命名',
+  'routes.lb.groups.remove': '移除分组',
+  'routes.lb.groups.unnamed': '（未命名）',
+  'routes.lb.groups.default.tips':
+    'default 分组没有任何条件：接收所有未命中其它分组的请求。它不可编辑，只能移除；属于它的目标请在各目标的“目标分组”里勾选。',
+  'routes.lb.groups.byModel': '按模型名分组',
+  'routes.lb.groups.context': '上下文长度',
+  'routes.lb.groups.context.tips':
+    '请求的大小需落在该范围内，可按请求体字节数或估算的 Prompt Token 数衡量——后者是网关用分词器实际统计的值，不是按字节折算；网关未测量的请求不会匹配。留空的一侧不限制。',
+  'routes.lb.groups.context.add': '添加上下文条件',
+  'routes.lb.groups.context.remove': '移除上下文条件',
+  'routes.lb.groups.context.required':
+    '请至少填写上下文条件的最小值或最大值，或移除该条件',
+  'routes.lb.groups.context.type.bytes': '字节',
+  'routes.lb.groups.context.type.tokens': 'Token（估算）',
+  'routes.lb.groups.model.tips':
+    '接收模型名为 {model} 的请求。它由“按模型名”根据服务该模型的目标自动创建，这些目标已加入该分组；不可编辑，只能移除。',
+  'routes.lb.groups.nameRequired': '请填写每个分组的名称',
+  'routes.lb.groups.nameInvalid':
+    '分组名必须以字母开头，只能包含小写字母、数字和连字符（最多 63 个字符）',
+  'routes.lb.groups.duplicate': '分组名不能重复',
+  'routes.lb.groups.header': '请求头条件',
+  'routes.lb.groups.header.tips':
+    '请求头条件，所有条件都需满足。没有任何条件的分组匹配所有请求。',
+  'routes.lb.groups.header.add': '添加请求头条件',
+  'routes.lb.groups.header.remove': '移除 Header 条件',
+  'routes.lb.groups.header.namePlaceholder': '请求头名称，例如 x-tenant',
+  'routes.lb.groups.header.valuePlaceholder': '值',
+  'routes.lb.groups.header.nameRequired': '请填写每条条件的请求头名称',
+  'routes.lb.groups.header.valueRequired': '请填写每条请求头条件的值',
+  'routes.lb.groups.match.exact': '精确匹配',
+  'routes.lb.groups.match.prefix': '前缀匹配',
+  'routes.lb.groups.contextMin': '最小值',
+  'routes.lb.groups.contextMax': '最大值',
+  'routes.lb.groups.context.range': '最小上下文长度不能大于最大上下文长度',
+  'routes.lb.groups.tokens.range': '最小 Token 数不能大于最大 Token 数',
+  'routes.lb.groups.image': '图片内容',
+  'routes.lb.groups.image.tips':
+    '请求是否携带图片部分。“无图片”也是一个条件（纯文本池）；不检查则移除该条件。',
+  'routes.lb.groups.image.add': '添加图片条件',
+  'routes.lb.groups.image.remove': '移除图片条件',
+  'routes.lb.groups.image.yes': '含图片',
+  'routes.lb.groups.image.no': '无图片',
+  'routes.lb.failoverRetries': '目标故障转移重试次数',
+  'routes.lb.failoverRetries.tips':
+    '在一个目标上失败的请求可以更换到路由内另一个目标的次数。0（默认）表示第一次尝试失败后不再更换，直接进入 Fallback 目标。同一目标不会被重复尝试，因此实际次数还受目标数量限制。',
+  'routes.lb.fallbackFailoverRetries': 'Fallback 故障转移重试次数',
+  'routes.lb.fallbackFailoverRetries.tips':
+    '针对 Fallback 目标的独立次数：请求进入 Fallback 目标后开始计数，与主次数互不影响。0（默认）表示 Fallback 目标只尝试一次。',
+  'routes.form.target.inGroups': '属于',
+  'routes.form.target.inGroups.tips': '点击选择该目标所属的分组'
 };

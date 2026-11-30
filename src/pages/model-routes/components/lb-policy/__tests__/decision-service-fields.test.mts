@@ -64,6 +64,12 @@ mock.module(new URL('../../../config/index.ts', import.meta.url).href, {
       'least-load': { titleId: 't', tipsId: 'p' },
       'decision-service': { titleId: 't', tipsId: 'p' }
     },
+    LB_POLICY_SECTION_META: {
+      'session-affinity': { titleId: 't', tipsId: 'p' },
+      'least-load': { titleId: 't', tipsId: 'p' },
+      'decision-service': { titleId: 't', tipsId: 'p' },
+      'lb-groups': { titleId: 't', tipsId: 'p' }
+    },
     POLICY_WEIGHT_CONFIG: {
       decision: { min: 1, max: 20, step: 1, defaultValue: 10 },
       influence: { min: 0, max: 2, step: 0.1, defaultValue: 1 }

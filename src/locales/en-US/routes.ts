@@ -88,5 +88,65 @@ export default {
   'routes.lb.systemone.criteria.valueRequired':
     'Please fill in the description for every model criterion',
   'routes.lb.systemone.criteria.duplicate':
-    'Model names in criteria must be unique'
+    'Model names in criteria must be unique',
+  'routes.lb.groups.title': 'Target Groups',
+  'routes.lb.groups.tips':
+    'Narrow the candidate targets per request before policy plugins apply. The first group whose conditions all match wins and keeps only the targets that list its name. Enabling it starts from a `default` group, kept last as the catch-all for requests no other group matched.',
+  'routes.lb.groups.add': 'Add group',
+  'routes.lb.groups.edit': 'Rename',
+  'routes.lb.groups.remove': 'Remove group',
+  'routes.lb.groups.unnamed': '(unnamed)',
+  'routes.lb.groups.default.tips':
+    "The default group has no conditions: it takes every request no other group matched. It cannot be edited, only removed; pick the targets that belong to it in each target's Target Groups.",
+  'routes.lb.groups.byModel': 'Group by model name',
+  'routes.lb.groups.context': 'Context Length',
+  'routes.lb.groups.context.tips':
+    'The request’s size must fall within these bounds, measured either as body length in bytes or as the estimated prompt token count — a tokenizer count by the gateway, not a bytes-per-token ratio; requests it did not measure never match. A bound left open is not checked.',
+  'routes.lb.groups.context.add': 'Add context condition',
+  'routes.lb.groups.context.remove': 'Remove context condition',
+  'routes.lb.groups.context.required':
+    'Enter at least one of Min / Max for the context condition, or remove it',
+  'routes.lb.groups.context.type.bytes': 'Bytes',
+  'routes.lb.groups.context.type.tokens': 'Tokens (est.)',
+  'routes.lb.groups.model.tips':
+    'Takes the requests whose model name is {model}. It was built by “By model name” from the targets serving that model, which were added to it; it cannot be edited, only removed.',
+  'routes.lb.groups.nameRequired': 'Please enter a name for every group',
+  'routes.lb.groups.nameInvalid':
+    'Group names must start with a letter and contain only lowercase letters, digits and hyphens (63 characters max)',
+  'routes.lb.groups.duplicate': 'Group names must be unique',
+  'routes.lb.groups.header': 'Header Conditions',
+  'routes.lb.groups.header.tips':
+    'Request header conditions, all of which must match. A group without conditions matches every request.',
+  'routes.lb.groups.header.add': 'Add header condition',
+  'routes.lb.groups.header.remove': 'Remove header condition',
+  'routes.lb.groups.header.namePlaceholder': 'Header name, e.g. x-tenant',
+  'routes.lb.groups.header.valuePlaceholder': 'Value',
+  'routes.lb.groups.header.nameRequired':
+    'Please enter the header name for every condition',
+  'routes.lb.groups.header.valueRequired':
+    'Please enter the value for every header condition',
+  'routes.lb.groups.match.exact': 'Exact',
+  'routes.lb.groups.match.prefix': 'Prefix',
+  'routes.lb.groups.contextMin': 'Min',
+  'routes.lb.groups.contextMax': 'Max',
+  'routes.lb.groups.context.range':
+    'The minimum context length must not be greater than the maximum',
+  'routes.lb.groups.tokens.range':
+    'The minimum token count must not be greater than the maximum',
+  'routes.lb.groups.image': 'Image Content',
+  'routes.lb.groups.image.tips':
+    'Whether the request carries image parts. “No image” is a condition too (a text-only pool); remove the condition to not check it.',
+  'routes.lb.groups.image.add': 'Add image condition',
+  'routes.lb.groups.image.remove': 'Remove image condition',
+  'routes.lb.groups.image.yes': 'Contains images',
+  'routes.lb.groups.image.no': 'No image',
+  'routes.lb.failoverRetries': 'Target Failover Retries',
+  'routes.lb.failoverRetries.tips':
+    'How many times a request that failed on one target may be moved to another target of the route. 0 (the default) answers after the first attempt and moves on to the fallback target. A target is never tried twice, so the limit is also bounded by the number of targets.',
+  'routes.lb.fallbackFailoverRetries': 'Fallback Failover Retries',
+  'routes.lb.fallbackFailoverRetries.tips':
+    'The same limit for the fallback target, counted on its own once the request reaches it, whatever the main limit spent. 0 (the default) tries the fallback target once.',
+  'routes.form.target.inGroups': 'In',
+  'routes.form.target.inGroups.tips':
+    'Click to choose the groups this target belongs to'
 };

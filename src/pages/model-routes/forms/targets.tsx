@@ -24,9 +24,16 @@ import {
   useState
 } from 'react';
 import styled from 'styled-components';
-import { LB_FORM_MODE } from '../config';
+import type { TargetsByModelEntry } from '../components/lb-policy/target-groups-section';
+import ReselectionBudgetField from '../components/reselection-budget-field';
+import TargetGroupMembership from '../components/target-group-membership';
+import { LB_DEFAULT_GROUP_NAME, LB_FORM_MODE } from '../config';
 import { useFormContext } from '../config/form-context';
-import { FormData } from '../config/types';
+import {
+  FormData,
+  LbGroupFormItem,
+  RouteTargetFormItem
+} from '../config/types';
 import useTargetSourceModels from '../hooks/use-target-source-models';
 const OptionWrapper = styled.span`
   display: flex;
@@ -113,6 +120,17 @@ const TargetsForm = forwardRef((props, ref) => {
   // weighted — the create-flow default — instead of flashing the weight
   // inputs / Segmented state off and back on each time the drawer opens.
   const isSmartMode = lbPolicyMode === LB_FORM_MODE.policy;
+  // Defined group names (plugins.lb.groups) are the only membership options
+  // a target can pick, so the form cannot produce a dangling reference. A
+  // stored name whose definition is gone stays listed so it can be removed.
+  const definedGroups = Form.useWatch(['plugins', 'lb', 'groups'], form) as
+    | LbGroupFormItem[]
+    | undefined;
+  const groupOptions = (target?: RouteTargetFormItem): string[] =>
+    _.uniq([
+      ...(definedGroups || []).map((group) => group?.name?.trim()),
+      ...(target?.groups || [])
+    ]).filter(Boolean);
   const fallbackCacheRef = useRef<{ value: any[] }>({ value: [] });
   const [fallbackValues, setFallbackValues] = useState<{ value: any[] }>({
     value: []
@@ -169,6 +187,30 @@ const TargetsForm = forwardRef((props, ref) => {
     }
   };
 
+  // A target's model name as the LB plugins see it: a LoRA's overridden
+  // name, a provider model's name (also stored in overridden_model_name), or
+  // the deployment's model name looked up from the cascader source.
+  // sourceModels is fetched at mount, so the lookup is available by the time
+  // the user reaches the LB section. Empty until a deployment / provider is
+  // picked.
+  const targetList = (): FormData['targets'] =>
+    form.getFieldValue('targets') || [];
+  const resolveTargetModel = (target?: RouteTargetFormItem): string => {
+    if (target?.overridden_model_name) {
+      return target.overridden_model_name;
+    }
+    if (target?.model_id != null) {
+      const deployments = selectableSourceModels.find(
+        (group) => group.value === 'deployments'
+      );
+      const option = deployments?.children?.find(
+        (child) => child.value === target.model_id
+      );
+      return (option?.label as string) || '';
+    }
+    return '';
+  };
+
   useImperativeHandle(ref, () => ({
     handleLbModeChange,
     initFallbackValues: (values: { value: any[] }) => {
@@ -201,28 +243,20 @@ const TargetsForm = forwardRef((props, ref) => {
     // deployment's model name looked up from the cascader source. sourceModels
     // is fetched at mount, so the lookup is available by the time the user
     // reaches the LB section.
-    getTargetModelNames: (): string[] => {
-      const deployments = selectableSourceModels.find(
-        (group) => group.value === 'deployments'
-      );
-      const targetList: FormData['targets'] =
-        form.getFieldValue('targets') || [];
-      return _.uniq(
-        targetList
-          .map((target) => {
-            if (target?.overridden_model_name) {
-              return target.overridden_model_name as string;
-            }
-            if (target?.model_id != null) {
-              const option = deployments?.children?.find(
-                (child) => child.value === target.model_id
-              );
-              return option?.label as string;
-            }
-            return '';
-          })
-          .filter(Boolean)
-      );
+    getTargetModelNames: (): string[] =>
+      _.uniq(targetList().map(resolveTargetModel).filter(Boolean)),
+    // The same resolution, kept per target: "By model name" groups need to
+    // know which targets serve each model. Targets without a resolved model
+    // are left out.
+    getTargetsByModel: (): TargetsByModelEntry[] => {
+      const byModel = new Map<string, number[]>();
+      targetList().forEach((target, index) => {
+        const model = resolveTargetModel(target);
+        if (model) {
+          byModel.set(model, [...(byModel.get(model) || []), index]);
+        }
+      });
+      return [...byModel].map(([model, indexes]) => ({ model, indexes }));
     }
   }));
 
@@ -247,21 +281,20 @@ const TargetsForm = forwardRef((props, ref) => {
   };
 
   const handleOnAdd = () => {
-    const newDataList = [
-      ...dataList,
-      {
-        weight: 100,
-        value: []
-      }
-    ];
+    // A target added while the `default` catch-all exists joins it, or it
+    // would never be picked: every request matches `default` once some
+    // target lists it, narrowing the pool to its members.
+    const joinsDefault = (definedGroups || []).some(
+      (group) => group?.name?.trim() === LB_DEFAULT_GROUP_NAME
+    );
+    const newTarget = {
+      weight: 100,
+      value: [],
+      ...(joinsDefault && { groups: [LB_DEFAULT_GROUP_NAME] })
+    };
+    const newDataList = [...dataList, { weight: 100, value: [] }];
     setDataList(newDataList);
-    const newTargets = [
-      ...targets,
-      {
-        weight: 100,
-        value: []
-      }
-    ];
+    const newTargets = [...targets, newTarget];
 
     form.setFieldValue('targets', newTargets);
     // the new entry opens for immediate editing; cards already expanded stay
@@ -354,7 +387,7 @@ const TargetsForm = forwardRef((props, ref) => {
 
   const handleAdvancedChange = (
     index: number,
-    patch: { max_running_requests?: number | null }
+    patch: { max_running_requests?: number | null; groups?: string[] }
   ) => {
     const targetList = [...targets];
     if (targetList[index]) {
@@ -583,6 +616,31 @@ const TargetsForm = forwardRef((props, ref) => {
                           : {item.weight ?? 0}
                         </span>
                       )}
+                      {/* Membership reads as part of the title, so a
+                          collapsed card still shows which groups the target
+                          joined; the control appears once a group is
+                          defined, in policy mode where groups are
+                          configured. */}
+                      {isSmartMode &&
+                        groupOptions(targets[index]).length > 0 && (
+                          <>
+                            <span
+                              style={{
+                                fontSize: 12,
+                                color: 'var(--ant-color-text-tertiary)'
+                              }}
+                            >
+                              ·
+                            </span>
+                            <TargetGroupMembership
+                              value={targets[index]?.groups ?? []}
+                              options={groupOptions(targets[index])}
+                              onChange={(groups: string[]) =>
+                                handleAdvancedChange(index, { groups })
+                              }
+                            />
+                          </>
+                        )}
                     </Flex>
                   }
                   right={
@@ -781,6 +839,7 @@ const TargetsForm = forwardRef((props, ref) => {
           ></SealCascader>
         </div>
       </Form.Item>
+      <ReselectionBudgetField />
     </>
   );
 });
